@@ -1,0 +1,93 @@
+{
+  "$schema": "https://quilltap.io/schemas/plugin-manifest.json",
+  "name": "@quilltap/qtap-plugin-esv",
+  "title": "ESV Bible",
+  "description": "Look up and search passages of the English Standard Version (ESV) Bible via the Crossway ESV API. Requires a free ESV API key.",
+  "version": "1.0.0",
+  "author": {
+    "name": "csebold"
+  },
+  "license": "MIT",
+  "main": "dist/index.js",
+  "compatibility": {
+    "quilltapVersion": ">=4.0.0",
+    "nodeVersion": ">=18.0.0"
+  },
+  "capabilities": [
+    "TOOL_PROVIDER"
+  ],
+  "category": "TOOLS",
+  "typescript": true,
+  "frontend": "NONE",
+  "styling": "NONE",
+  "enabledByDefault": true,
+  "status": "STABLE",
+  "keywords": [
+    "esv",
+    "bible",
+    "scripture",
+    "crossway",
+    "tool"
+  ],
+  "toolConfig": {
+    "toolName": "esv",
+    "displayName": "ESV Bible",
+    "description": "Fetch ESV Bible passages by reference (esv_passage) and search the ESV text (esv_search).",
+    "requiresConfiguration": true,
+    "enabledByDefault": true
+  },
+  "configSchema": [
+    {
+      "key": "apiKey",
+      "label": "ESV API Key",
+      "type": "password",
+      "description": "Your ESV API token from https://api.esv.org/account/create-application/ — the ESV tools stay hidden from the LLM until this is set.",
+      "default": "",
+      "required": true
+    },
+    {
+      "key": "includeHeadings",
+      "label": "Include Section Headings",
+      "type": "boolean",
+      "description": "Include the ESV's section headings in fetched passages.",
+      "default": true
+    },
+    {
+      "key": "includeFootnotes",
+      "label": "Include Footnotes",
+      "type": "boolean",
+      "description": "Include footnote markers and footnote text in fetched passages.",
+      "default": false
+    },
+    {
+      "key": "includeVerseNumbers",
+      "label": "Include Verse Numbers",
+      "type": "boolean",
+      "description": "Include [n] verse numbers in fetched passages.",
+      "default": true
+    },
+    {
+      "key": "searchPageSize",
+      "label": "Search Results Per Page",
+      "type": "number",
+      "description": "Default number of results returned by esv_search (the LLM may ask for a different number).",
+      "default": 20,
+      "min": 1,
+      "max": 100
+    },
+    {
+      "key": "timeoutSeconds",
+      "label": "Request Timeout (seconds)",
+      "type": "number",
+      "description": "How long to wait for the ESV API before giving up.",
+      "default": 15,
+      "min": 1,
+      "max": 60
+    }
+  ],
+  "permissions": {
+    "network": [
+      "api.esv.org"
+    ]
+  }
+}

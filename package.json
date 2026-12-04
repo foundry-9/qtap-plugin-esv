@@ -1,0 +1,47 @@
+{
+  "name": "@quilltap/qtap-plugin-esv",
+  "version": "1.0.0",
+  "description": "ESV Bible passage lookup and full-text search tools for Quilltap",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "manifest.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node esbuild.config.mjs && npm run copy-manifest",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run check",
+    "copy-manifest": "cp manifest.json dist/",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "quilltap",
+    "quilltap-plugin",
+    "tool",
+    "esv",
+    "bible",
+    "scripture"
+  ],
+  "author": "csebold",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/foundry-9/qtap-plugin-esv"
+  },
+  "devDependencies": {
+    "@quilltap/plugin-types": "^2.16.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.0"
+  }
+}
