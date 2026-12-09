@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { checkExportShape, loadManifest } from '@quilltap/plugin-sdk/testing';
+import * as pluginModule from '../src/index.ts';
 import { createPlugin } from '../src/index.ts';
 import { readConfig } from '../src/config.ts';
 import { buildPassageUrl, buildSearchUrl, type FetchLike } from '../src/esv-client.ts';
@@ -90,12 +93,26 @@ test('validators accept good input and reject bad input', () => {
   assert.equal(isSearchInput({ query: 'grace', page: 1.5 }), false);
 });
 
-test('validateInput accepts input for either tool', () => {
+test('validateInput checks input against the named tool', () => {
   const p = createPlugin();
-  assert.equal(p.validateInput({ reference: 'Ps 23' }), true);
-  assert.equal(p.validateInput({ query: 'shepherd' }), true);
-  assert.equal(p.validateInput({ nope: 1 }), false);
-  assert.equal(p.validateInput(null), false);
+  assert.equal(p.validateInput({ reference: 'Ps 23' }, 'esv_passage'), true);
+  assert.equal(p.validateInput({ query: 'shepherd' }, 'esv_search'), true);
+  assert.equal(p.validateInput({ query: 'shepherd' }, 'esv_passage'), false);
+  assert.equal(p.validateInput({ reference: 'Ps 23' }, 'esv_search'), false);
+  assert.equal(p.validateInput({ reference: 'Ps 23' }, 'esv_nope'), false);
+  assert.equal(p.validateInput(null, 'esv_passage'), false);
+});
+
+// ---------------------------------------------------------------- plugin contract
+
+test('the module has the export shape Quilltap asks of a TOOL_PROVIDER', () => {
+  assert.deepEqual(checkExportShape('TOOL_PROVIDER', pluginModule), { ok: true });
+});
+
+test('manifest.json passes the SDK manifest schema and matches the plugin', () => {
+  const manifest = loadManifest(join(import.meta.dirname, '..'));
+  assert.deepEqual(manifest.capabilities, ['TOOL_PROVIDER']);
+  assert.equal(manifest.toolConfig?.toolName, createPlugin().metadata.toolName);
 });
 
 // ---------------------------------------------------------------- URLs

@@ -46,9 +46,16 @@ npm install
 npm run check      # typecheck + tests + build → dist/index.js
 ```
 
-To try it in a local Quilltap, symlink the folder into Quilltap's `plugins/installed/` directory as `@quilltap--qtap-plugin-esv` (Quilltap stores scoped plugins with `/` replaced by `--`) and restart.
+The plugin is built against `@quilltap/plugin-sdk` (plugin contract 1), so it needs Quilltap 4.17 or later. The build stamps `manifest.json` and `package.json` with the contract and SDK version; Quilltap won't load the plugin without them.
 
-Tests use Node's built-in test runner with a stubbed `fetch`, so they don't call the real API. The plugin has no runtime dependencies: `@quilltap/plugin-types` provides types only.
+To check it the way Quilltap will load it, and to try it in a local instance (Quilltap 4.17+ CLI):
+
+```bash
+npx quilltap plugins validate .
+npx quilltap plugins link . --instance <name>
+```
+
+Tests use Node's built-in test runner with a stubbed `fetch`, so they don't call the real API. The plugin has no runtime dependencies: it imports only types from `@quilltap/plugin-sdk`.
 
 ## License
 

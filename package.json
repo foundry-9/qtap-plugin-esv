@@ -1,6 +1,6 @@
 {
   "name": "@quilltap/qtap-plugin-esv",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "ESV Bible passage lookup and full-text search tools for Quilltap",
   "main": "dist/index.js",
   "files": [
@@ -39,9 +39,14 @@
     "url": "https://github.com/foundry-9/qtap-plugin-esv"
   },
   "devDependencies": {
-    "@quilltap/plugin-types": "^2.16.0",
+    "@quilltap/plugin-sdk": "^1.0.0",
     "@types/node": "^24.0.0",
     "esbuild": "^0.28.2",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "zod": "^4.6.7"
+  },
+  "quilltap": {
+    "contract": 1,
+    "sdkVersion": "1.0.0"
   }
 }

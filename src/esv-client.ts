@@ -16,7 +16,7 @@ import type {
 } from './types.ts';
 
 export const ESV_API_BASE = 'https://api.esv.org/v3';
-export const USER_AGENT = '@quilltap/qtap-plugin-esv/1.0.0 (Quilltap plugin)';
+export const USER_AGENT = '@quilltap/qtap-plugin-esv/2.0.0 (Quilltap plugin)';
 
 export type FetchLike = (url: string, init: RequestInit) => Promise<Response>;
 

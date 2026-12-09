@@ -1,5 +1,12 @@
 # Changelog for @quilltap/qtap-plugin-esv
 
+## 2.0.0
+
+- Built against `@quilltap/plugin-sdk` (plugin contract 1) in place of `@quilltap/plugin-types`; requires Quilltap 4.17 or later
+- The build stamps `manifest.json` and `package.json` with the contract and SDK version
+- `validateInput` checks arguments against the tool being called, not against either tool
+- Removed manifest keys the contract-1 schema no longer accepts (`compatibility`, `typescript`, `frontend`, `styling`)
+
 ## 1.0.0
 
 - Initial release of the ESV Bible tool plugin for Quilltap

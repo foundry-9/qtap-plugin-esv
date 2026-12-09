@@ -18,7 +18,7 @@ import type {
   ToolExecutionResult,
   ToolPlugin,
   UniversalTool,
-} from '@quilltap/plugin-types';
+} from '@quilltap/plugin-sdk';
 import { DEFAULT_CONFIG, normalizeApiKey, readConfig } from './config.ts';
 import { fetchPassage, searchPassages, type FetchLike } from './esv-client.ts';
 import { formatPassage, formatSearch } from './format.ts';
@@ -28,7 +28,7 @@ import {
   describeInputProblem,
   isPassageInput,
   isSearchInput,
-  isValidInputForAnyTool,
+  isValidInputFor,
   toolDefinitions,
 } from './tools.ts';
 
@@ -103,8 +103,8 @@ export function createPlugin(fetchImpl?: FetchLike): ToolPlugin {
       return failure(`Unknown tool: ${toolName}. This plugin provides ${PASSAGE_TOOL} and ${SEARCH_TOOL}.`);
     },
 
-    validateInput(input: unknown): boolean {
-      return isValidInputForAnyTool(input);
+    validateInput(input: unknown, toolName: string): boolean {
+      return isValidInputFor(toolName, input);
     },
 
     formatResults(result: ToolExecutionResult): string {

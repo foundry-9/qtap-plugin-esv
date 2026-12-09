@@ -7,7 +7,7 @@
  * zod, and bundling it would add ~250 KB for two small schemas.)
  */
 
-import type { UniversalTool } from '@quilltap/plugin-types';
+import type { UniversalTool } from '@quilltap/plugin-sdk';
 import { MAX_PAGE_SIZE } from './config.ts';
 import type { PassageInput, SearchInput } from './types.ts';
 
@@ -120,12 +120,14 @@ export function isSearchInput(input: unknown): input is SearchInput {
 }
 
 /**
- * Quilltap calls validateInput without saying which tool the input is for,
- * so this accepts input valid for either tool. executeByName re-checks
- * against the specific tool and explains what is wrong.
+ * Whether `input` is acceptable for the named tool. Quilltap calls
+ * validateInput with the tool name before executeByName; an unknown tool
+ * name is never valid.
  */
-export function isValidInputForAnyTool(input: unknown): boolean {
-  return isPassageInput(input) || isSearchInput(input);
+export function isValidInputFor(toolName: string, input: unknown): boolean {
+  if (toolName === PASSAGE_TOOL) return isPassageInput(input);
+  if (toolName === SEARCH_TOOL) return isSearchInput(input);
+  return false;
 }
 
 /** A sentence telling the model what was wrong with its arguments. */
